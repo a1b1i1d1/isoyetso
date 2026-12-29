@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isolated Yet Surrounded</title>
+    <style>
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0b0d10;
+            --bg-secondary: #12161c;
+            --bg-card: #161b22;
+            --bg-callout: #1c1914;
+            --border-subtle: #262c36;
+            --border-callout: #5c4623;
+            --text-primary: #e6edf3;
+            --text-secondary: #9ba3ae;
+            --text-muted: #6e7681;
+            --accent: #7da6c7;
+            --accent-hover: #9bc0de;
+            --accent-glow: rgba(125, 166, 199, 0.25);
+            --warning-text: #e3b341;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(125, 166, 199, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at 80% 90%, rgba(40, 55, 75, 0.12) 0%, transparent 45%);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout Container */
+        .container {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero Section */
+        header {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1.75rem;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+        }
+
+        /* Download Button */
+        .download-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background-color: var(--accent);
+            color: #0b0d10;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.95rem 2.2rem;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(125, 166, 199, 0.35);
+        }
+
+        .btn-download:active {
+            transform: translateY(0);
+        }
+
+        .btn-download svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .download-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        main {
+            flex: 1;
+        }
+
+        section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 1.15em;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 1rem;
+        }
+
+        .spec-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .spec-card:hover {
+            border-color: #3a4454;
+        }
+
+        .spec-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .spec-value {
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Install Steps */
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .step-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.35rem 1.5rem;
+            display: flex;
+            gap: 1.1rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(125, 166, 199, 0.14);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.1rem;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-desc {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.9em;
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--accent-hover);
+            padding: 0.15rem 0.45rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* SmartScreen Callout Box */
+        .callout {
+            margin-top: 1rem;
+            background-color: var(--bg-callout);
+            border: 1px solid var(--border-callout);
+            border-left: 4px solid var(--warning-text);
+            border-radius: 8px;
+            padding: 1.15rem 1.25rem;
+            font-size: 0.94rem;
+            color: #dcd5c9;
+            line-height: 1.6;
+        }
+
+        .callout-title {
+            color: var(--warning-text);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .callout strong {
+            color: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 0 3rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 1rem;
+        }
+
+        /* Subtle download feedback toast */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #1c222b;
+            color: var(--text-primary);
+            border: 1px solid var(--accent);
+            padding: 0.7rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 540px) {
+            header {
+                padding: 4.5rem 0 3rem;
+            }
+
+            section {
+                padding: 2.5rem 0;
+            }
+
+            .step-item {
+                padding: 1.15rem;
+                gap: 0.85rem;
+            }
+
+            .btn-download {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero & Download Section -->
+        <header>
+            <div class="badge">Solo Indie Release</div>
+            <h1>Isolated Yet Surrounded</h1>
+            <p class="tagline">
+                Alone and lost, yet never truly out of sight.The place doesnt seem to be empty...
+            </p>
+
+            <div class="download-area">
+                <a href="isolated-yet-sorrounded-1.zip" download class="btn-download" id="downloadBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download for Windows
+                </a>
+                <span class="download-note">Package is a .zip archive &bull; Free indie build</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- System Requirements Section -->
+            <section id="specs">
+                <h2>System Requirements</h2>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-label">OS</div>
+                        <div class="spec-value">Windows 7 or higher</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-label">CPU</div>
+                        <div class="spec-value">Decent processor</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-label">Memory</div>
+                        <div class="spec-value">Decent RAM</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-label">Storage</div>
+                        <div class="spec-value">Enough space to extract the zip files</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Install & Play Section -->
+            <section id="install">
+                <h2>How to Install &amp; Play</h2>
+                <ol class="steps-list">
+                    <li class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Extract the archive</div>
+                            <p class="step-desc">Extract all the zip files to a location of your choice on your PC.</p>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Locate the game</div>
+                            <p class="step-desc">Open the extracted folder and find <code>iys1.exe</code> &mdash; that's the game.</p>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Run it (and don't panic at Windows SmartScreen)</div>
+                            <p class="step-desc">Launch the executable to start playing. If a blue prompt appears, read the note below:</p>
+
+                            <div class="callout" role="note">
+                                <div class="callout-title">
+                                    <span>&#9888;</span> About the Windows SmartScreen Warning
+                                </div>
+                                <p>
+                                    This is <strong>not a virus or malware</strong>; it is completely safe and normal. It's just a warning because this game is not signed by large companies like Microsoft&mdash;it was made by a solo indie developer, so you can trust it.
+                                </p>
+                                <p style="margin-top: 0.55rem;">
+                                    Simply click <strong>"More info"</strong> on the <em>"Windows protected your PC"</em> prompt, then select <strong>"Run anyway"</strong>. After that, the game will run successfully and the warning won't occur again.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Enjoy!</div>
+                            <p class="step-desc">That's it &mdash; enjoy <em>Isolated Yet Surrounded</em>.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; Isolated Yet Surrounded &bull; Made by a solo indie developer</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite">
+        Starting download: isolated-yet-surrounded.zip
+    </div>
+
+    <script>
+        // Minimal, dependency-free feedback when the download button is clicked
+        (function () {
+            const downloadBtn = document.getElementById("downloadBtn");
+            const toast = document.getElementById("toast");
+            let toastTimer = null;
+
+            if (downloadBtn && toast) {
+                downloadBtn.addEventListener("click", function () {
+                    toast.classList.add("show");
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(function () {
+                        toast.classList.remove("show");
+                    }, 3500);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
